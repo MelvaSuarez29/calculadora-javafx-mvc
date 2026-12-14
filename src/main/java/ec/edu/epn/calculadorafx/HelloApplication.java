@@ -22,7 +22,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) {
         calculadora.setEditable(false);
         calculadora.setAlignment(Pos.CENTER_RIGHT);
-        calculadora.setPrefHeight(50);
+        calculadora.setPrefHeight(60);
 
         GridPane grid = new GridPane();
         grid.setHgap(5);
@@ -33,25 +33,33 @@ public class HelloApplication extends Application {
                 "C", "/", "*", "-",
                 "7", "8", "9", "+",
                 "4", "5", "6", "=",
-                "1", "2", "3", "0"
+                "1", "2", "3", ".",
+                "0"
         };
         int fila = 0, col = 0;
         for (String boton : botones) {
             Button btn = new Button(boton);
-            btn.setPrefSize(60, 60);
+
             btn.setOnAction(e -> presionar(boton));
-            grid.add(btn, col, fila);
-            col++;
-            if (col == 4) {
-                col = 0;
-                fila++;
+            if(boton.equals("0")) {
+                btn.setPrefSize(255, 60);
+                grid.add(btn,0,fila,4,1);
+            }else{
+                btn.setPrefSize(60, 60);
+                grid.add(btn, col, fila);
+                col++;
+                if(col == 4){
+                    col = 0;
+                    fila++;
+                }
             }
+
         }
         VBox root = new VBox(10, calculadora, grid);
         root.setPadding(new Insets(10));
         
         stage.setTitle("Calculadora - POO JavaFx");
-        stage.setScene(new Scene(root, 280, 350));
+        stage.setScene(new Scene(root, 350, 350));
         stage.show();
     }
     private void presionar(String bt){
@@ -76,6 +84,14 @@ public class HelloApplication extends Application {
 
                 calculadora.setText(String.valueOf(resultado));
                 operador = "";
+                break;
+            case ".":
+                if(limpiarPantalla || calculadora.getText().equals("0")) {
+                    calculadora.setText("0.");
+                    limpiarPantalla = false;
+                }else if (!calculadora.getText().contains(".")) {
+                    calculadora.setText(calculadora.getText() + ".");
+            }
                 break;
             default:
                 if(calculadora.getText().equals("0") || limpiarPantalla) {
