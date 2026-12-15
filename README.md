@@ -9,7 +9,6 @@
 > **Lenguaje:** Java (JDK 21 o superior · probado en JDK 21)  
 > **Tecnologías:** Java · JavaFX · Maven · IntelliJ IDEA
 
----
 
 ## 📋 Tabla de contenido
 
@@ -23,7 +22,6 @@
 8. [Cómo funciona](#-cómo-funciona)
 9. [Evidencias de ejecución y pruebas](#-evidencias-de-ejecución-y-pruebas)
 
----
 
 ## 📖 Descripción
 
@@ -75,7 +73,7 @@ calculadora-javafx-mvc/
 │   ├── 07-decimales.png
 │   ├── 08-doble-punto.png
 │   ├── 09-boton-limpiar.png
-│   ├── 10-reinicio-tras-igual.png
+│   ├── 10-nuevo-numero-tras-resultado.png
 │   └── 11-igual-sin-operador.png
 ├── src/
 │   └── main/
@@ -177,17 +175,18 @@ La verificación del funcionamiento se documenta con **capturas de pantalla** al
 
 | N.º | Caso de prueba | Entrada | Resultado esperado | Evidencia |
 |---|---|---|---|---|
-| 1 | Ejecución inicial | — | Ventana con pantalla en `0` y 17 botones | ![Ejecución inicial](evidencias/01-ejecucion-inicial.png) |
-| 2 | Suma | `7 + 3 =` | `10.0` | ![Suma](evidencias/02-suma.png) |
-| 3 | Resta | `5 - 8 =` | `-3.0` | ![Resta](evidencias/03-resta.png) |
-| 4 | Multiplicación | `4 * 2.5 =` | `10.0` | ![Multiplicación](evidencias/04-multiplicacion.png) |
-| 5 | División | `9 / 4 =` | `2.25` | ![División](evidencias/05-division.png) |
-| 6 | División por cero | `8 / 0 =` | `0.0` | ![División por cero](evidencias/06-division-por-cero.png) |
-| 7 | Números decimales | `1.5 + 2.25 =` | `3.75` | ![Decimales](evidencias/07-decimales.png) |
-| 8 | Doble punto | `3 . . 1 4` | `3.14` (el segundo punto se ignora) | ![Doble punto](evidencias/08-doble-punto.png) |
-| 9 | Botón limpiar | `5 + 2 C` | `0` | ![Limpiar](evidencias/09-boton-limpiar.png) |
-| 10 | Reinicio tras `=` | `7 + 3 =` y luego `5` | `5` (número nuevo, no `10.05`) | ![Reinicio tras igual](evidencias/10-reinicio-tras-igual.png) |
-| 11 | `=` sin operador | `5 =` | `5` (sin operación pendiente, el valor se mantiene) | ![Igual sin operador](evidencias/11-igual-sin-operador.png) |
+| 1 | Ejecución inicial | — | Ventana con pantalla en `0` y 17 botones | ![Ejecución inicial](evidencias/01-ejecucion-inicial.png) [Ejecución inicial](evidencias/01-ejecucion-inicial.png)|
+| 2 | Suma | `7 + 3 =` | `10.0` | ![Suma](evidencias/02-suma.png) [Suma](evidencias/02-suma.png) |
+| 3 | Resta | `5 - 8 =` | `-3.0` | ![Resta](evidencias/03-resta.png) [Resta](evidencias/03-resta.png)|
+| 4 | Multiplicación | `4 * 2.5 =` | `10.0` | ![Multiplicación](evidencias/04-multiplicacion.png)  [Multiplicación](evidencias/04-multiplicacion.png)|
+| 5 | División | `9 / 4 =` | `2.25` | ![División](evidencias/05-division.png)  [División](evidencias/05-division.png)|
+| 6 | División por cero | `8 / 0 =` | `0.0` | ![División por cero](evidencias/06-division-por-cero.png) [División por cero](evidencias/06-division-por-cero.png)|
+| 7 | Números decimales | `1.5 + 2.25 =` | `3.75` | ![Decimales](evidencias/07-decimales.png)  [Decimales](evidencias/07-decimales.png) |
+| 8 | Doble punto | `3 . . 1 4` | `3.14` (el segundo punto se ignora) | ![Doble punto](evidencias/08-doble-punto.png) [Doble punto](evidencias/08-doble-punto.png) |
+| 9 | Botón limpiar | `5 + 2 C` | `0` | ![Limpiar](evidencias/09-boton-limpiar.png)   [Limpiar](evidencias/09-boton-limpiar.png)|
+| 10 | Reinicio tras `=` | `2 + 3 = 5` y luego `4` | `4` (número nuevo, no `54`) | ![Reinicio tras igual](evidencias/10-nuevo-numero-tras-resultado.png)  [Reinicio tras igual](evidencias/10-nuevo-numero-tras-resultado.png)|
+| 11 | `=` sin operador | `5 =` | `5` (sin operación pendiente, el valor se mantiene) | ![Igual sin operador](evidencias/11-igual-sin-operador.png) [Igual sin operador](evidencias/11-igual-sin-operador.png)|
+
 
 ---
 
